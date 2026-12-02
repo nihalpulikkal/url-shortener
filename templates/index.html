@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Shortener & Click Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>URL Shortener &amp; Analytics</h1>
+      <p>Create short, shareable links with optional expiration and real-time click tracking.</p>
+    </header>
+
+    <section class="card">
+      <h2>Shorten a URL</h2>
+      <form id="shorten-form" class="form-grid">
+        <div class="field field-full">
+          <label for="url-input">Destination URL</label>
+          <input id="url-input" type="url" placeholder="https://example.com/very/long/article-path" required />
+        </div>
+        <div class="field">
+          <label for="alias-input">Custom Alias (optional)</label>
+          <input id="alias-input" type="text" placeholder="e.g. my-portfolio" pattern="[A-Za-z0-9_-]{3,24}" />
+        </div>
+        <div class="field">
+          <label for="expiry-input">Expires in Days (optional)</label>
+          <input id="expiry-input" type="number" min="1" max="3650" placeholder="Never expires" />
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Generate Short Link</button>
+        </div>
+      </form>
+      <div id="feedback" class="feedback hidden" role="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Shortened Links</h2>
+        <span id="total-count" class="badge">0 links</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Short Link</th>
+              <th>Destination</th>
+              <th>Clicks</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="links-body">
+            <tr>
+              <td colspan="5" class="empty-state">No links created yet. Shorten your first URL above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stats-card" class="card hidden">
+      <div class="section-header">
+        <h2>Link Analytics: <span id="stats-code"></span></h2>
+        <button id="close-stats" type="button" class="btn-secondary">Close</button>
+      </div>
+      <p id="stats-summary" class="muted"></p>
+      <ul id="stats-events" class="events-list"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
